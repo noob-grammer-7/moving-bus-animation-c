@@ -4,3 +4,6 @@
 # executable files
 *.exe
 *.o
+
+# release folder
+/releases

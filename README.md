@@ -6,14 +6,16 @@ A simple 2D animation of a bus driving along a road, written in C with the BGI g
 
 ## How it works
 
-Everything is drawn in a 640 x 480 window with basic shapes: `line`, `circle`, `arc` and `rectangle`.
+Everything is drawn in a 640 x 480 window with basic shapes: `line`, `fillellipse`, `arc` and `rectangle`.
 
-The loop in `main.c` runs 320 times. In each frame it:
+The loop in `main.c` runs until the bus has left the window. In each frame it:
 
-1. Clears the previous frame by filling the window with black.
-2. Draws the bus 2 pixels further to the right.
-3. Draws the road line and roadside posts 2 pixels further to the left, which makes the bus appear to move faster.
-4. Waits 50 ms before the next frame.
+1. Clears a hidden page, so the drawing is never seen half finished and does not flicker.
+2. Draws the road line and roadside posts 1 pixel further to the left, which makes the bus appear to move faster.
+3. Draws the bus 1 pixel further to the right.
+4. Shows the finished page and waits 25 ms before the next frame.
+
+The speed, positions and sizes can be changed with the constants at the top of `main.c`.
 
 ## Requirements
 
@@ -35,7 +37,7 @@ The linker options are already saved in the project file. To compile `main.c` on
 -lbgi -lgdi32 -lcomdlg32 -luuid -loleaut32 -lole32
 ```
 
-When the bus has left the window, press any key in the animation window to exit.
+Press any key in the animation window to exit, either during the animation or after the bus has left.
 
 ## Project structure
 
