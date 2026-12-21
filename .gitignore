@@ -1,0 +1,6 @@
+# visual studio code setting
+/.vscode
+
+# executable files
+*.exe
+*.o
